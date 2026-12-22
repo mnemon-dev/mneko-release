@@ -57,7 +57,18 @@ If you use **DeepSeek Harness** with `dsh-mnemon` or the [`dsh-mneko`](https://g
 1. Download `Mneko-v0.1.0-alpha.1-darwin-arm64.dmg` (and `checksums.txt`) from [Releases](https://github.com/mnemon-dev/mneko-release/releases).
 2. Verify the SHA-256 digest (see below), open the `.dmg`, drag **Mneko.app** into `/Applications`, and launch it.
 
-#### 3. Manual CLI / Headless Runtime Setup
+#### 3. Via npm (`@mnemon-dev/mneko`)
+
+```sh
+npm install --global @mnemon-dev/mneko
+mneko --help
+mnekoctl --help
+
+# Update an existing npm installation in place:
+mneko update
+```
+
+#### 4. Manual CLI / Headless Runtime Setup
 
 ```sh
 VERSION="v0.1.0-alpha.1"
@@ -161,7 +172,18 @@ Each bundled `mnemon-index` and `mnemon-horizon` executable is verified against 
 1. 前往 [Releases](https://github.com/mnemon-dev/mneko-release/releases) 下载 `Mneko-v0.1.0-alpha.1-darwin-arm64.dmg`（及 `checksums.txt`）。
 2. 完成 SHA-256 校验后打开 `.dmg`，将 **Mneko.app** 拖入 `/Applications` 即可启动使用。
 
-#### 3. 命令行手动安装无头运行时
+#### 3. 通过 npm 全局安装 (`@mnemon-dev/mneko`)
+
+```sh
+npm install --global @mnemon-dev/mneko
+mneko --help
+mnekoctl --help
+
+# 原地升级已安装的 npm 版本：
+mneko update
+```
+
+#### 4. 命令行手动安装无头运行时
 
 ```sh
 VERSION="v0.1.0-alpha.1"

@@ -1,0 +1,105 @@
+name: Release
+
+on:
+  release:
+    types:
+      - published
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Release version tag on mnemon-dev/mneko-release (e.g. v0.1.0-alpha.2)"
+        required: true
+        default: "v0.1.0-alpha.2"
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: npm-release-${{ github.event.release.tag_name || inputs.version || github.ref_name }}
+  cancel-in-progress: false
+
+jobs:
+  npm-release:
+    name: Publish npm Package (@mnemon-dev/mneko)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - name: Checkout mneko-release
+        uses: actions/checkout@v4
+        with:
+          ref: master
+
+      - name: Resolve release version tag
+        id: meta
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          INPUT_VERSION: ${{ inputs.version }}
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+        run: |
+          set -euo pipefail
+          if [ "$EVENT_NAME" = "workflow_dispatch" ]; then
+            RAW="${INPUT_VERSION}"
+          else
+            RAW="${RELEASE_TAG}"
+          fi
+          RAW="$(printf '%s' "$RAW" | tr -d '[:space:]')"
+          if [[ "$RAW" != v* ]]; then
+            VERSION="v${RAW}"
+          else
+            VERSION="$RAW"
+          fi
+          if [[ ! "$VERSION" =~ ^v[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$ ]]; then
+            echo "ERROR: invalid semantic version tag '$VERSION'" >&2
+            exit 1
+          fi
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "Resolved Mneko release tag: $VERSION"
+
+      - name: Set up Node and npm registry authentication
+        uses: actions/setup-node@v6
+        with:
+          node-version: 24.20.0
+          registry-url: https://registry.npmjs.org
+
+      - name: Test npm distribution tooling
+        run: npm test --prefix npm/cli
+
+      - name: Download & verify 6-platform runtime bundles
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          VERSION: ${{ steps.meta.outputs.version }}
+        run: |
+          set -euo pipefail
+          mkdir -p dist
+          gh release download "$VERSION" \
+            --repo "${GITHUB_REPOSITORY}" \
+            -p "checksums.txt" \
+            -p "mneko-runtime-${VERSION}-*.tar.gz" \
+            -D dist
+          COUNT="$(find dist -maxdepth 1 -name "mneko-runtime-${VERSION}-*.tar.gz" | wc -l | tr -d ' ')"
+          if [ "$COUNT" != "6" ]; then
+            echo "ERROR: expected 6 mneko-runtime tarballs in dist/, got $COUNT" >&2
+            exit 1
+          fi
+          (cd dist && sha256sum --ignore-missing -c checksums.txt)
+
+      - name: Stage npm packages
+        run: >-
+          node scripts/build-npm-packages.mjs
+          --version "${{ steps.meta.outputs.version }}"
+          --dist dist
+          --output dist/npm
+
+      - name: Verify npm packages and multicall launchers
+        run: node scripts/verify-npm-packages.mjs dist/npm/packages.json
+
+      - name: Publish platform artifacts, then the CLI package
+        run: node scripts/publish-npm-packages.mjs dist/npm/packages.json
+        env:
+          # Used only to bootstrap the package; trusted publishing uses OIDC.
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+          GITHUB_REPOSITORY_VISIBILITY: ${{ github.event.repository.visibility }}

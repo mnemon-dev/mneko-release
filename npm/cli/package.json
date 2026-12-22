@@ -1,0 +1,46 @@
+{
+  "name": "@mnemon-dev/mneko",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Cross-platform Mneko local service and agent memory/View CLIs (mneko, mnekod, mnekoctl)",
+  "type": "module",
+  "bin": {
+    "mneko": "bin/mneko.js",
+    "mnekod": "bin/mnekod.js",
+    "mnekoctl": "bin/mnekoctl.js"
+  },
+  "files": [
+    "bin",
+    "lib",
+    "targets.json",
+    "README.md",
+    "NOTICE.md"
+  ],
+  "scripts": {
+    "test": "node --experimental-test-module-mocks --test test/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "mneko",
+    "mnemon",
+    "agent-memory",
+    "deepseek-harness",
+    "dsh",
+    "cli"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mnemon-dev/mneko-release.git"
+  },
+  "homepage": "https://github.com/mnemon-dev/mneko-release",
+  "bugs": {
+    "url": "https://github.com/mnemon-dev/mneko-release/issues"
+  },
+  "license": "UNLICENSED",
+  "publishConfig": {
+    "access": "public"
+  },
+  "optionalDependencies": {}
+}
