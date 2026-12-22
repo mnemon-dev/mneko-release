@@ -14,7 +14,7 @@
 
 ### Release Assets
 
-Every tagged release (current prerelease: `v0.1.0-alpha.1`) publishes the following verified artifacts and a SHA-256 digest manifest `checksums.txt`:
+Every tagged release (current release: `v1.0.0`) publishes the following verified artifacts and a SHA-256 digest manifest `checksums.txt`:
 
 | Asset | Platform / Architecture | Description |
 | :--- | :--- | :--- |
@@ -46,7 +46,7 @@ All `mneko-runtime-<version>-<os>-<arch>.tar.gz` packages are standard POSIX `us
 
 #### 1. Via DeepSeek Harness (`dsh-mnemon` / `dsh-mneko`)
 
-If you use **DeepSeek Harness** with `dsh-mnemon` or the [`dsh-mneko`](https://github.com/Grivn/dsh-mneko) companion plugin (`0.1.0-alpha.1`):
+If you use **DeepSeek Harness** with `dsh-mnemon` or the [`dsh-mneko`](https://github.com/Grivn/dsh-mneko) companion plugin (`1.0.0`):
 
 1. Open **Memory System → Mneko** in DeepSeek Harness and enable **Use Mneko in DSH**.
 2. If Mneko is not yet installed locally, click **Install & Start Local Runtime**.
@@ -54,7 +54,7 @@ If you use **DeepSeek Harness** with `dsh-mnemon` or the [`dsh-mneko`](https://g
 
 #### 2. Standalone Desktop App (macOS Apple Silicon)
 
-1. Download `Mneko-v0.1.0-alpha.1-darwin-arm64.dmg` (and `checksums.txt`) from [Releases](https://github.com/mnemon-dev/mneko-release/releases).
+1. Download `Mneko-v1.0.0-darwin-arm64.dmg` (and `checksums.txt`) from [Releases](https://github.com/mnemon-dev/mneko-release/releases).
 2. Verify the SHA-256 digest (see below), open the `.dmg`, drag **Mneko.app** into `/Applications`, and launch it.
 
 #### 3. Via npm (`@mnemon-dev/mneko`)
@@ -71,7 +71,7 @@ mneko update
 #### 4. Manual CLI / Headless Runtime Setup
 
 ```sh
-VERSION="v0.1.0-alpha.1"
+VERSION="v1.0.0"
 OS="darwin"    # darwin | linux
 ARCH="arm64"   # arm64  | amd64
 ARCHIVE="mneko-runtime-${VERSION}-${OS}-${ARCH}.tar.gz"
@@ -104,16 +104,16 @@ Always verify downloaded installers and runtime archives against `checksums.txt`
   ```
 - **Windows (PowerShell)**:
   ```powershell
-  $hash = (Get-FileHash .\mneko-runtime-v0.1.0-alpha.1-windows-amd64.tar.gz -Algorithm SHA256).Hash.ToLower()
-  Select-String -Path .\checksums.txt -Pattern "^$hash  mneko-runtime-v0.1.0-alpha.1-windows-amd64\.tar\.gz$"
+  $hash = (Get-FileHash .\mneko-runtime-v1.0.0-windows-amd64.tar.gz -Algorithm SHA256).Hash.ToLower()
+  Select-String -Path .\checksums.txt -Pattern "^$hash  mneko-runtime-v1.0.0-windows-amd64\.tar\.gz$"
   ```
 
 ### Open-Source Engine Attribution
 
 Mneko pairs its closed-source desktop shell, embedded UI, and `mnekod` service with official open-source Rust storage and memory engines developed by Mnemon:
 
-- **[`mnemon-dev/index-rs`](https://github.com/mnemon-dev/index-rs)** (`mnemon-index` v1.0.0) — high-performance local passage and session indexer.
-- **[`mnemon-dev/horizon-rs`](https://github.com/mnemon-dev/horizon-rs)** (`mnemon-horizon` v1.0.0) — local View synthesis and structured memory store.
+- **[`mnemon-dev/index-rs`](https://github.com/mnemon-dev/index-rs)** (`mnemon-index` v1.1.0) — high-performance local passage and session indexer.
+- **[`mnemon-dev/horizon-rs`](https://github.com/mnemon-dev/horizon-rs)** (`mnemon-horizon` v1.1.0) — local View synthesis and structured memory store.
 
 Each bundled `mnemon-index` and `mnemon-horizon` executable is verified against its upstream release SHA-256 digest during release packaging. Source code and open-source licenses for both engines are available in their respective repositories.
 
@@ -129,7 +129,7 @@ Each bundled `mnemon-index` and `mnemon-horizon` executable is verified against 
 
 ### 发布产物列表
 
-每个标签发布版本（当前预发布版本：`v0.1.0-alpha.1`）均包含以下构建产物及 SHA-256 校验清单 `checksums.txt`：
+每个标签发布版本（当前正式版本：`v1.0.0`）均包含以下构建产物及 SHA-256 校验清单 `checksums.txt`：
 
 | 文件名 | 平台 / 架构 | 说明 |
 | :--- | :--- | :--- |
@@ -161,7 +161,7 @@ Each bundled `mnemon-index` and `mnemon-horizon` executable is verified against 
 
 #### 1. 通过 DeepSeek Harness (`dsh-mnemon` / `dsh-mneko`) 一键安装
 
-在集成了 `dsh-mnemon` 或 [`dsh-mneko`](https://github.com/Grivn/dsh-mneko)（`0.1.0-alpha.1`）插件的 **DeepSeek Harness** 中：
+在集成了 `dsh-mnemon` 或 [`dsh-mneko`](https://github.com/Grivn/dsh-mneko)（`1.0.0`）插件的 **DeepSeek Harness** 中：
 
 1. 打开 **「记忆系统 → Mneko」** 页面并开启 **「在 DSH 中使用 Mneko」**。
 2. 若本机尚未安装 Mneko，点击 **「一键下载并启动本机运行时」**（或侧栏中的安装按钮）。
@@ -169,7 +169,7 @@ Each bundled `mnemon-index` and `mnemon-horizon` executable is verified against 
 
 #### 2. 独立桌面客户端（macOS Apple Silicon）
 
-1. 前往 [Releases](https://github.com/mnemon-dev/mneko-release/releases) 下载 `Mneko-v0.1.0-alpha.1-darwin-arm64.dmg`（及 `checksums.txt`）。
+1. 前往 [Releases](https://github.com/mnemon-dev/mneko-release/releases) 下载 `Mneko-v1.0.0-darwin-arm64.dmg`（及 `checksums.txt`）。
 2. 完成 SHA-256 校验后打开 `.dmg`，将 **Mneko.app** 拖入 `/Applications` 即可启动使用。
 
 #### 3. 通过 npm 全局安装 (`@mnemon-dev/mneko`)
@@ -186,7 +186,7 @@ mneko update
 #### 4. 命令行手动安装无头运行时
 
 ```sh
-VERSION="v0.1.0-alpha.1"
+VERSION="v1.0.0"
 OS="darwin"    # darwin | linux
 ARCH="arm64"   # arm64  | amd64
 ARCHIVE="mneko-runtime-${VERSION}-${OS}-${ARCH}.tar.gz"
@@ -219,15 +219,15 @@ mneko --help
   ```
 - **Windows (PowerShell)**：
   ```powershell
-  $hash = (Get-FileHash .\mneko-runtime-v0.1.0-alpha.1-windows-amd64.tar.gz -Algorithm SHA256).Hash.ToLower()
-  Select-String -Path .\checksums.txt -Pattern "^$hash  mneko-runtime-v0.1.0-alpha.1-windows-amd64\.tar\.gz$"
+  $hash = (Get-FileHash .\mneko-runtime-v1.0.0-windows-amd64.tar.gz -Algorithm SHA256).Hash.ToLower()
+  Select-String -Path .\checksums.txt -Pattern "^$hash  mneko-runtime-v1.0.0-windows-amd64\.tar\.gz$"
   ```
 
 ### 开源引擎致谢与说明
 
 Mneko 将闭源桌面外壳、内嵌 UI 及 `mnekod` 服务与 Mnemon 官方开源的 Rust 存储及记忆引擎组合分发：
 
-- **[`mnemon-dev/index-rs`](https://github.com/mnemon-dev/index-rs)**（`mnemon-index` v1.0.0）— 高性能本地会话与原文片段索引引擎。
-- **[`mnemon-dev/horizon-rs`](https://github.com/mnemon-dev/horizon-rs)**（`mnemon-horizon` v1.0.0）— 本地 View 综合与结构化记忆存储引擎。
+- **[`mnemon-dev/index-rs`](https://github.com/mnemon-dev/index-rs)**（`mnemon-index` v1.1.0）— 高性能本地会话与原文片段索引引擎。
+- **[`mnemon-dev/horizon-rs`](https://github.com/mnemon-dev/horizon-rs)**（`mnemon-horizon` v1.1.0）— 本地 View 综合与结构化记忆存储引擎。
 
 归档中随附的 `mnemon-index` 与 `mnemon-horizon` 二进制在打包构建阶段均经过上游发布版 SHA-256 固定摘要校验；两款开源引擎的源代码与开源许可证请参阅各自仓库。
