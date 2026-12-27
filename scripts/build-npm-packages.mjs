@@ -34,7 +34,7 @@ export async function stageNpmPackages({
 
   const staged = [];
   for (const target of targets) {
-    const requiredMembers = [target.binary, ...target.engines];
+    const requiredMembers = runtimeFiles(target, normalizedVersion);
     const memberMap = await loadTargetRuntimeMembers(
       distRoot,
       normalizedVersion,
@@ -108,6 +108,15 @@ export function normalizeVersion(version) {
 
 export function releaseTag(version) {
   return version.includes("-") ? "next" : "latest";
+}
+
+export function runtimeFiles(target, version) {
+  const files = [target.binary, ...target.engines];
+  const [major, minor, patch] = normalizeVersion(version).split("-")[0].split(".").map(Number);
+  if (major > 1 || (major === 1 && (minor > 0 || patch >= 3))) {
+    files.push(target.platform === "win32" ? "bin/mneko-node.exe" : "bin/mneko-node");
+  }
+  return files;
 }
 
 function platformTag(version, id) {

@@ -127,6 +127,33 @@ test("Mneko runtime tarballs become pinned npm platform aliases with bundled eng
   );
 });
 
+test("Pi releases require and ship the native Node executable on all six platforms", async (t) => {
+  const dist = await mkdtemp(path.join(os.tmpdir(), "mneko-pi-package-"));
+  t.after(() => rm(dist, { recursive: true, force: true }));
+  const output = path.join(dist, "npm");
+  const stage = () => stageNpmPackages({
+    version: "v1.0.3",
+    distDirectory: dist,
+    outputDirectory: output,
+  });
+  for (const target of targets) {
+    const entries = [target.binary, ...target.engines].map(file => [file, Buffer.from(file)]);
+    const archive = path.join(dist, `mneko-runtime-v1.0.3-${target.goos}-${target.goarch}.tar.gz`);
+    if (target === targets[0]) {
+      await writeFile(archive, makeMultiFileTarGz(entries));
+      await assert.rejects(stage, /Required executable bin\/mneko-node not found/);
+    }
+    const node = target.goos === "windows" ? "bin/mneko-node.exe" : "bin/mneko-node";
+    entries.push([node, Buffer.from(target.id)]);
+    await writeFile(archive, makeMultiFileTarGz(entries));
+  }
+  await stage();
+  for (const { id, goos } of targets) {
+    const node = goos === "windows" ? "mneko-node.exe" : "mneko-node";
+    assert.equal(await readFile(path.join(output, id, "bin", node), "utf8"), id);
+  }
+});
+
 test("symlinked archives escaping dist fail closed", async (t) => {
   if (process.platform === "win32") {
     return;

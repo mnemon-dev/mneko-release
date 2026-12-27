@@ -7,6 +7,7 @@ import { spawnSync } from "node:child_process";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
 import { selectTarget, targets } from "../npm/cli/lib/targets.js";
+import { runtimeFiles } from "./build-npm-packages.mjs";
 
 export async function verifyNpmPackages(manifestPath) {
   const manifest = JSON.parse(await readFile(manifestPath, "utf8"));
@@ -36,8 +37,7 @@ export async function verifyNpmPackages(manifestPath) {
             "package.json",
           ]
         : [
-            targetById.get(artifact.id).binary,
-            ...targetById.get(artifact.id).engines,
+            ...runtimeFiles(targetById.get(artifact.id), manifest.version),
             "README.md",
             "NOTICE.md",
             "package.json",
